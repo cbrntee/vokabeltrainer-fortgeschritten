@@ -742,6 +742,7 @@ function focusWordIds(val) {
   const unlocked = VOCAB.filter(w => w.lektion <= unlockedLektionen);
   let list;
   if (val === 'all') list = unlocked;
+  else if (val === 'neu') list = unlocked.filter(w => /^neu-L[123]$/.test(w.notiz || ''));
   else if (val === 'wdh') list = unlocked.filter(w => /Wdh/.test(w.notiz || ''));
   else if (val === 'miss') list = unlocked.filter(w => PROGRESS[w.id] && PROGRESS[w.id].box === 1);
   else list = unlocked.filter(w => String(w.lektion) === val.replace('l:', ''));
@@ -750,7 +751,7 @@ function focusWordIds(val) {
 function renderFocusOptions() {
   const sel = document.getElementById('focusSelect');
   const prev = sel.value;
-  const opts = [['all', 'Alle freigeschalteten Wörter'], ['miss', 'Fehler (zuletzt falsch)'], ['wdh', 'Wiederholungswörter (Seite 70–73)']];
+  const opts = [['neu', 'Neue Wörter (Schulaufgabe 2)'], ['all', 'Alle freigeschalteten Wörter'], ['miss', 'Fehler (zuletzt falsch)'], ['wdh', 'Wiederholungswörter']];
   const lekts = [...new Set(VOCAB.filter(w => w.lektion <= unlockedLektionen).map(w => w.lektion))].sort((a,b) => b - a);
   lekts.forEach(l => opts.push(['l:' + l, 'Lektion ' + l]));
   sel.innerHTML = opts.map(([v, t]) => `<option value="${v}">${t} (${focusWordIds(v).length})</option>`).join('');
